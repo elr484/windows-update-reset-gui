@@ -1,6 +1,6 @@
 # Windows Update Reset GUI
 
-A powerful, step-by-step graphical utility written in Python (PyQt5) to diagnose, reset, and repair Windows Update components, clear system caches, service CBS/DISM store corruptions, and monitor live log diagnostics.
+A powerful, step-by-step graphical utility to diagnose, reset, and repair Windows Update components, clear system caches, service CBS/DISM store corruptions, and monitor live log diagnostics.
 
 Designed specifically for **Windows 10** and **Windows 11**.
 
@@ -29,15 +29,8 @@ Designed specifically for **Windows 10** and **Windows 11**.
 
 ## 🚀 How to Run
 
-### Option 1: Run Python Script Directly (Recommended)
-Make sure Python 3.x is installed.
-
-1. Open PowerShell or Command Prompt as Administrator.
-2. Run the script:
-   ```bash
-   python WindowsUpdateResetGUI.py
-   ```
-*(Note: Dependencies like `PyQt5` will be automatically installed silently on first launch if missing).*
+1. Download `WindowsUpdateResetGUI.exe` from Releases or the repo.
+2. Right-click `WindowsUpdateResetGUI.exe` and select **Run as Administrator** (or double-click to accept the UAC prompt).
 
 ---
 
@@ -48,11 +41,23 @@ All repair activities and sub-process outputs are logged continuously to:
 ---
 
 ## 🛡️ Security / SmartScreen Notice
-When running administrative repair utilities, Windows SmartScreen or Antivirus programs may display warnings regarding elevated system service modifications or unsigned scripts.
+When running administrative repair utilities, Windows SmartScreen or Antivirus programs may display warnings regarding elevated system service modifications or unsigned executables.
 
 If prompted:
 1. Click **More info**
 2. Click **Run anyway**
+
+---
+
+## 🔑 Hash Verification (SHA-256)
+You can verify file integrity in PowerShell:
+
+```powershell
+Get-FileHash WindowsUpdateResetGUI.exe -Algorithm SHA256
+```
+
+**Expected Hash:**
+`C98B29733B340DA337983164E0E813791CA07F36EC9702D9A309A862FEAB2D6B`
 
 ---
 
