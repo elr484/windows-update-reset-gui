@@ -4,6 +4,8 @@ A powerful, step-by-step graphical utility to diagnose, reset, and repair Window
 
 Designed specifically for **Windows 10** and **Windows 11**.
 
+![Windows Update Reset GUI](Screenshot_Actual.png)
+
 ---
 
 ## ✨ Features
@@ -20,8 +22,8 @@ Designed specifically for **Windows 10** and **Windows 11**.
   7. Runs CBS Component Store, EFI partition audit, and real-time async `DISM` & `SFC` system repairs.
   8. Re-registers all core Windows Update DLL assemblies.
   9. Clears and refreshes Group Policy caches (`gpupdate /force`).
-  10. Reconfigures and guarantees core service startup types.
-  11. Triggers fresh Windows Update scan and download cycles (`UsoClient`).
+  10. Configure service startup types & start services.
+  11. Trigger Windows Update scan & download (`UsoClient`).
 - **Restart Pending Detection**: Built-in live monitoring for pending system reboots (`HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending`).
 - **Elevated UAC Auto-Relaunch**: Seamlessly prompts for Administrator privileges if executed standard.
 
@@ -29,7 +31,7 @@ Designed specifically for **Windows 10** and **Windows 11**.
 
 ## 🚀 How to Run
 
-1. Download `WindowsUpdateResetGUI.exe` from Releases or the repo.
+1. Download `WindowsUpdateResetGUI.exe` from Releases or the repository.
 2. Right-click `WindowsUpdateResetGUI.exe` and select **Run as Administrator** (or double-click to accept the UAC prompt).
 
 ---
