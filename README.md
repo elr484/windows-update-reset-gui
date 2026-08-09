@@ -2,6 +2,8 @@
 
 A step-by-step graphical utility to reset Windows Update components, purge corrupted caches, repair DISM & SFC system integrity, and view live repair logs.
 
+Designed specifically for **Windows 10** and **Windows 11**.
+
 ![Windows Update Reset GUI](Screenshot_Actual.png)
 
 ---
@@ -32,6 +34,19 @@ A step-by-step graphical utility to reset Windows Update components, purge corru
 
 ---
 
+## 🔍 Common Error Codes Resolved
+
+This utility helps resolve stuck update states and common Windows Update error codes:
+
+- `0x80070002` / `0x80070003` — File / Path Not Found corruptions
+- `0x800f081f` / `0x800f0906` — CBS / DISM source corruptions
+- `0x800705b4` — Windows Update timeout errors
+- `0x80240034` / `0x8024a000` — WU engine & download queue hangs
+- `0x80070422` — Service disabled conflicts
+- `0x80070020` — SoftwareDistribution file locking issues
+
+---
+
 ## 🚀 How to Run
 
 1. Download **`WindowsUpdateResetGUI.exe`**.
@@ -51,6 +66,11 @@ Log output is stored continuously at:
 Get-FileHash WindowsUpdateResetGUI.exe -Algorithm SHA256
 ```
 `C98B29733B340DA337983164E0E813791CA07F36EC9702D9A309A862FEAB2D6B`
+
+---
+
+## 🏷️ Search Keywords
+`windows-update-repair` `reset-windows-update` `dism-online-cleanup` `sfc-scannow-fix` `softwaredistribution-clear` `catroot2-reset` `wuauserv-repair` `windows-11-update-fix` `windows-10-update-fix`
 
 ---
 
