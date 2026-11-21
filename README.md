@@ -1,4 +1,4 @@
-# Windows Update Reset GUI
+# Windows Update Reset GUI (v2.0)
 
 A step-by-step graphical utility to reset Windows Update components, purge corrupted caches, repair DISM & SFC system integrity, and view live repair logs.
 
@@ -8,12 +8,16 @@ Designed specifically for **Windows 10** and **Windows 11**.
 
 ---
 
-## ✨ Features
+## ✨ Features (v2.0)
 
-- **Step-by-Step Graphical Workflow** — Real-time progress tracking with visual status indicators and timing estimates.
-- **Live Streaming Log Viewer** — Matrix-styled real-time log window with auto-scroll, log copy, and Notepad export.
-- **Automated 11-Step Repair Pipeline** — Resets services, clears update caches, fixes permissions, and executes system component store repair.
-- **Reboot Pending Detector** — Live detection for pending system restart requirements.
+- **⚡ Quick Reset (~1 min) & 🛠️ Full Deep Repair Presets** — Run a fast 60-second service/cache reset (skipping DISM/SFC) or a complete 11-step component store repair.
+- **Selective Step Checkboxes** — Toggle any individual repair step on or off, and double-click any completed step to inspect its execution summary.
+- **Pre-Repair System Restore Point** — Optional one-click `Checkpoint-Computer` restore point before making service or registry changes.
+- **Safe Scoped Registry & Group Policy Cleanup** — Resets Windows Update client IDs and update-specific policy keys without wiping unrelated OS `PolicyManager` settings or local `gpedit.msc` rules (unless explicitly opted in).
+- **Disk Space Freed Counter** — Measures `SoftwareDistribution` and `Catroot2` before deletion and reports exact MB/GB freed.
+- **Live Activity Sub-Banner & Matrix Log Viewer** — Streams the latest command/DISM output line live on the main window, plus a full live log dialog with auto-scroll, clipboard copy, and Notepad export.
+- **Process-Tree Stop Termination** — Clicking **Stop** cleanly terminates the entire child process tree (`taskkill /F /T`) so `dism.exe` or `sfc.exe` never remain orphaned in the background.
+- **Reboot Pending Detector & Restart Button** — Live detection for pending system restart requirements with a one-click **Restart PC** button.
 - **UAC Auto-Elevation** — Automatically requests Administrator privileges on startup.
 
 ---
@@ -21,16 +25,16 @@ Designed specifically for **Windows 10** and **Windows 11**.
 ## 🛠️ Repair Steps Performed
 
 1. **Stop Services** — Halts `wuauserv`, `BITS`, `cryptsvc`, `UsoSvc`, `dosvc`, `WaaSMedicSvc`, `appidsvc`, `TrustedInstaller`, and `msiserver`.
-2. **QMGR Cleanup** — Removes background downloader job data.
-3. **Cache Purge** — Clears `SoftwareDistribution` and `Catroot2` folders.
-4. **Registry Cleanup** — Resets Windows Update policy keys and removes `pending.xml`.
-5. **Network Reset** — Resets BITS queue and Winsock network stack.
-6. **Permission Reset** — Restores default SDDL security descriptors.
-7. **System & CBS Repair** — Audits EFI space and runs real-time `DISM` & `SFC` scans.
-8. **DLL Re-registration** — Re-registers core Windows Update libraries.
-9. **Group Policy Refresh** — Clears policy caches and executes `gpupdate /force`.
+2. **QMGR Cleanup** — Removes background downloader job queue files (`qmgr*.dat` / `qmgr*.db`).
+3. **Cache Purge** — Clears `SoftwareDistribution` and `Catroot2` folders and reports disk space freed.
+4. **Safe Registry Cleanup** — Resets Windows Update client identity values, clears update-specific policy keys, and removes stuck `winsxs\pending.xml` (with backup).
+5. **Network & Proxy Reset** — Resets BITS queue, Winsock catalog, and WinHTTP proxy settings.
+6. **Permission Reset** — Restores default SDDL security descriptors for `BITS` and `wuauserv`.
+7. **System & CBS Repair** — Audits UEFI partition font space, repairs corrupt CBS package registry entries, and runs real-time `DISM` & `SFC /scannow` scans.
+8. **DLL Re-registration** — Re-registers core Windows Update and Cryptography libraries in `System32`.
+9. **Group Policy Refresh** — Executes `gpupdate /force` (with an optional checkbox to purge local Group Policy folders if needed).
 10. **Service Startup Configuration** — Re-enables and starts all update services.
-11. **Trigger Update Scan** — Initiates `UsoClient` scan and download cycles.
+11. **Trigger Update Scan** — Initiates `UsoClient` refresh, scan, and download cycles.
 
 ---
 
@@ -39,18 +43,25 @@ Designed specifically for **Windows 10** and **Windows 11**.
 This utility helps resolve stuck update states and common Windows Update error codes:
 
 - `0x80070002` / `0x80070003` — File / Path Not Found corruptions
-- `0x800f081f` / `0x800f0906` — CBS / DISM source corruptions
+- `0x800f081f` / `0x800f0906` / `0x800f0922` — CBS / DISM source & EFI partition space corruptions
 - `0x800705b4` — Windows Update timeout errors
 - `0x80240034` / `0x8024a000` — WU engine & download queue hangs
 - `0x80070422` — Service disabled conflicts
-- `0x80070020` — SoftwareDistribution file locking issues
+- `0x80070020` — `SoftwareDistribution` file locking issues
 
 ---
 
 ## 🚀 How to Run
 
+### Option A: Standalone Executable
 1. Download **`WindowsUpdateResetGUI.exe`**.
-2. Right-click and select **Run as Administrator** (or accept the UAC prompt).
+2. Run it and accept the UAC Administrator prompt.
+
+### Option B: Run from Python Source
+```powershell
+pip install -r requirements.txt
+python WindowsUpdateResetGUI.py
+```
 
 ---
 
@@ -65,7 +76,7 @@ Log output is stored continuously at:
 ```powershell
 Get-FileHash WindowsUpdateResetGUI.exe -Algorithm SHA256
 ```
-`C98B29733B340DA337983164E0E813791CA07F36EC9702D9A309A862FEAB2D6B`
+`3597F3E00E648BDFDBA92485F26247A63E9547B43066A00EC8BCD92315162D19`
 
 ---
 
